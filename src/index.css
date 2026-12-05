@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #061020;
+  --color-navy-900: #0A192F;
+  --color-navy-800: #112A4E;
+  --color-electric-600: #1D63ED;
+  --color-electric-500: #2563EB;
+  --color-wine-950: #3D0818;
+  --color-wine-800: #6B0F2B;
+  --color-wine-700: #881337;
+  --color-wine-100: #FDF2F4;
+  --color-gold-600: #B4820A;
+  --color-gold-500: #D4A017;
+  --color-gold-50: #FEF9E7;
+}
+
+.bg-socrates-diffused {
+  background-color: #F4F6FA;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(29, 99, 237, 0.08), transparent 42%),
+    radial-gradient(circle at 88% 85%, rgba(136, 19, 55, 0.11), transparent 48%),
+    radial-gradient(circle at 82% 18%, rgba(212, 160, 23, 0.05), transparent 36%);
+}
+
+.bg-socrates-hero {
+  background: linear-gradient(135deg, #061020 0%, #0A192F 46%, #3D0818 100%);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
